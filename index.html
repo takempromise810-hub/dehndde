@@ -1,1 +1,72 @@
-nznz z z
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#32e800" />
+  <title>deHNDde — HND Exam Prep</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-badge">deHNDde</span>
+      <span class="brand-sub">Exam Prep</span>
+    </div>
+    <span id="score-pill" class="score-pill">Score: 0</span>
+  </header>
+
+  <main id="app-main" class="app-main">
+    <!-- Practice Tab -->
+    <section id="tab-practice" class="tab-panel active">
+      <div class="filter-row">
+        <label for="course-select">Course / Subject</label>
+        <select id="course-select">
+          <option value="all">All Subjects</option>
+        </select>
+      </div>
+
+      <article id="question-card" class="card">
+        <div class="card-meta">
+          <span id="q-course" class="chip">Course</span>
+          <span id="q-counter" class="q-counter">1 / 1</span>
+        </div>
+        <h2 id="q-text" class="q-text">Loading question...</h2>
+        <div id="options-list" class="options-list"></div>
+        <div id="explanation-box" class="explanation-box hidden"></div>
+        <div class="card-actions">
+          <button id="bookmark-btn" type="button" class="btn btn-secondary">Bookmark</button>
+          <button id="next-btn" type="button" class="btn btn-primary">Next Question</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Bookmarks Tab -->
+    <section id="tab-bookmarks" class="tab-panel">
+      <h2 class="section-title">Bookmarked Questions</h2>
+      <div id="bookmarks-list" class="stack-list"></div>
+    </section>
+
+    <!-- Notes / Setup Tab -->
+    <section id="tab-notes" class="tab-panel">
+      <h2 class="section-title">Quick Study & Backend</h2>
+      <div class="card">
+        <h3>Firebase & GitHub Workflow</h3>
+        <p class="muted">
+          Host this folder on GitHub Pages for free HTTPS testing, connect Firestore in
+          <code>firebase-config.js</code> to load live HND questions, and wrap with Capacitor
+          or PWABuilder when ready.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <button type="button" class="nav-btn active" data-tab="practice">Practice</button>
+    <button type="button" class="nav-btn" data-tab="bookmarks">Saved</button>
+    <button type="button" class="nav-btn" data-tab="notes">Setup</button>
+  </nav>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
